@@ -100,6 +100,7 @@ internal class BoardModel
         {
             return false;
         }
+        fields[pos] = s;
         return true;
     }
 }

@@ -7,8 +7,6 @@ public class BoardView : MonoBehaviour
 
     void Start()
     {
-        gameModel = FindFirstObjectByType<GameModelProxy>().model;
-
         int index = 0;
         foreach(var row in GetComponentsInChildren<RowView>())
         {
@@ -17,20 +15,11 @@ public class BoardView : MonoBehaviour
         }
     }
 
-    void SetData(BoardData data)
+    public void SetData(BoardData data)
     {
         foreach (var row in GetComponentsInChildren<RowView>())
         {
             row.SetData(data);
-        }
-    }
-
-    void Update()
-    {
-        if (lastData != gameModel.Data)
-        {
-            lastData = gameModel.Data;
-            SetData(lastData.boardData);
         }
     }
 }
