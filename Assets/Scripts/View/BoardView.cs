@@ -19,7 +19,10 @@ public class BoardView : MonoBehaviour
 
     void SetData(BoardData data)
     {
-
+        foreach (var row in GetComponentsInChildren<RowView>())
+        {
+            row.SetData(data);
+        }
     }
 
     void Update()
