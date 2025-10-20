@@ -2,15 +2,17 @@ using UnityEngine;
 
 public class RowView : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public int RowIndex
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        set
+        {
+            int index = 0;
+            foreach (var field in GetComponentsInChildren<FieldView>())
+            {
+                field.RowIndex = value;
+                field.ColIndex = index;
+                index++;
+            }
+        }
     }
 }

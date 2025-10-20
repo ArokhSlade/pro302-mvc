@@ -1,16 +1,47 @@
+using TMPro;
 using UnityEngine;
 
 public class FieldView : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    internal int RowIndex;
+    internal int ColIndex;
+
+    TextMeshProUGUI label;
+
+    private void Start()
     {
-        
+        label = GetComponentInChildren<TextMeshProUGUI>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ClearSymbol()
     {
-        
+        label.text = "";
+    }
+
+    public void SetSymbol(Symbol s)
+    {
+        switch(s)
+        {
+            case Symbol.X:
+                label.text = "X";
+                break;
+            case Symbol.O:
+                label.text = "O";
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void SetData(BoardData data)
+    {
+        if (data.fields.TryGetValue((RowIndex, ColIndex), out Symbol symbol))
+        {
+            SetSymbol(symbol);
+        }
+        else
+        {
+            ClearSymbol();
+        }
     }
 }
