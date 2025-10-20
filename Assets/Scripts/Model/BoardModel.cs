@@ -10,7 +10,18 @@ public class BoardData
 
 internal class BoardModel
 {
-    public BoardData Data { get; }
+    public BoardData Data 
+    { 
+        get
+        {
+            return new BoardData()
+            {
+                sizeX = SizeX,
+                sizeY = SizeY,
+                fields = new Dictionary<(int, int), Symbol>(this.fields)
+            };
+        }
+    }
 
     const int SizeX = 3;
     const int SizeY = 3;
