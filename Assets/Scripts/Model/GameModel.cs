@@ -16,11 +16,14 @@ public class GameModel
     }
 
     //-----------------------------
-    // From View(s) to Model
+    // From Controller(s) to Model
     //-----------------------------
     BoardModel board;
+    Symbol currentPlayer;
+
     public void Reset()
     {
+        currentPlayer = Symbol.X;
         board.Reset();
     }
 
@@ -40,6 +43,21 @@ public class GameModel
         {
             SwitchPlayer();
             //update Data
+        }
+    }
+
+    private void SwitchPlayer()
+    {
+        switch(currentPlayer)
+        {
+            case Symbol.X:
+                currentPlayer = Symbol.O;
+                break;
+            case Symbol.O:
+                currentPlayer = Symbol.X;
+                break;
+            default:
+                throw new Exception("fatal error: invalid Player");
         }
     }
 
