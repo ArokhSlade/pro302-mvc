@@ -1,11 +1,9 @@
 using System; //Action
-using System.Collections.Generic;
 
 public class GameData
 {
     public Symbol currentPlayer;
-    public Dictionary<(int, int), Symbol> fields;
-
+    public BoardData boardData;
     public bool isGameOver = false;
     public Symbol? winner = null;
 }
@@ -17,24 +15,33 @@ public class GameModel
     //-----------------------------
     public event Action<GameData> dataChanged;
     private GameData data;
-    public GameData Data { get; }
+    public GameData Data => data;
 
     public void UpdateData()
     {
-        // collect data
+        data = new GameData()
+        {
+            currentPlayer = currentPlayer,
+            isGameOver = board.IsGameOver(),
+            winner = board.GetWinner(),
+            boardData = board.Data
+        };
+
         dataChanged?.Invoke(data);
     }
 
     //-----------------------------
     // From Controller(s) to Model
     //-----------------------------
-    BoardModel board;
-    Symbol currentPlayer;
+    BoardModel board = new BoardModel();
+    Symbol currentPlayer = Symbol.X;
 
     public void Reset()
     {
         currentPlayer = Symbol.X;
         board.Reset();
+
+        UpdateData();
     }
 
     public void Place(Symbol s, int posX, int posY)
@@ -52,7 +59,7 @@ public class GameModel
         if (board.TryPlace(s, posX, posY))
         {
             SwitchPlayer();
-            //update Data
+            UpdateData();
         }
     }
 
