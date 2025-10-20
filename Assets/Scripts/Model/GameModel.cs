@@ -6,6 +6,15 @@ public class GameData
     public BoardData boardData;
     public bool isGameOver = false;
     public Symbol? winner = null;
+
+    public override string ToString()
+    {
+        string retVal = "";
+
+        retVal += $"current player: {currentPlayer}";
+        
+        return retVal;
+    }
 }
 
 public class GameModel
