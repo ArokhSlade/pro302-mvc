@@ -15,4 +15,12 @@ public class RowView : MonoBehaviour
             }
         }
     }
+
+    public void SetData(BoardData data)
+    {
+        foreach(var field in GetComponentsInChildren<FieldView>())
+        {
+            field.SetData(data);
+        }
+    }
 }
