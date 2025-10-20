@@ -26,9 +26,20 @@ public class GameModel
 
     public void Place(Symbol s, int posX, int posY)
     {
+        if (currentPlayer != s)
+        {
+            return;
+        }
+
+        if (board.IsGameOver())
+        {
+            return;
+        }
+
         if (board.TryPlace(s, posX, posY))
         {
-
+            SwitchPlayer();
+            //update Data
         }
     }
 
