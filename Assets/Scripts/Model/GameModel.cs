@@ -1,4 +1,14 @@
 using System; //Action
+using System.Collections.Generic;
+
+public class GameData
+{
+    public Symbol currentPlayer;
+    public Dictionary<(int, int), Symbol> fields;
+
+    public bool isGameOver = false;
+    public Symbol? winner = null;
+}
 
 public class GameModel
 {

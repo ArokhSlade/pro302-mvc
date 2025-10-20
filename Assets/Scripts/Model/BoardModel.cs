@@ -1,7 +1,17 @@
 ﻿using System.Collections.Generic;
 
+public class BoardData
+{
+    public int sizeX;
+    public int sizeY;
+
+    public Dictionary<(int, int), Symbol> fields;
+}
+
 internal class BoardModel
 {
+    public BoardData Data { get; }
+
     const int SizeX = 3;
     const int SizeY = 3;
 
