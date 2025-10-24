@@ -21,8 +21,8 @@ public class SelfTest : MonoBehaviour
         model.Place(Symbol.O, 1, 0);
         model.Place(Symbol.X, 0, 1);
         model.Place(Symbol.O, 1, 1);
-        model.Place(Symbol.X, 1, 1);
-        model.Place(Symbol.O, 0, 1);
+        model.Place(Symbol.X, 0, 2);
+        model.Place(Symbol.O, 2, 1);
         Debug.Assert(model.Data.isGameOver == true, "Game should be over!");
         Debug.Assert(model.Data.winner == Symbol.X, "Winner Check failed!");
 

@@ -7,7 +7,7 @@ public class GameInfoWidget : MonoBehaviour
 
     private void Awake()
     {
-        label = GetComponent<TextMeshProUGUI>();
+        label = GetComponentInChildren<TextMeshProUGUI>();
     }
 
     public void ShowCurrentPlayer(Symbol s)
