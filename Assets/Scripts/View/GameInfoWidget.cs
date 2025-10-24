@@ -1,0 +1,29 @@
+using TMPro;
+using UnityEngine;
+
+public class GameInfoWidget : MonoBehaviour
+{
+    TextMeshProUGUI label;
+
+    private void Awake()
+    {
+        label = GetComponent<TextMeshProUGUI>();
+    }
+
+    public void ShowCurrentPlayer(Symbol s)
+    {
+        Debug.Log($"Your turn, player {s}");
+    }
+
+    public void ShowGameOver(Symbol? winner)
+    {
+        if (winner.HasValue)
+        {
+            label.text = $"{winner} has won!";
+        }
+        else
+        {
+            label.text = "It's a draw!";
+        }
+    }
+}
