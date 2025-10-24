@@ -1,13 +1,20 @@
+using UnityEngine;
 using Zenject;
 
 public class SampleSceneInstaller : MonoInstaller
 {
     public override void InstallBindings()
     {
+        GameModel GetGameModel(InjectContext _)
+        {
+            Debug.Log("Zenject");
+            return FindFirstObjectByType<GameModelProxy>().model;
+        }
+
         Container
             .BindInterfacesAndSelfTo<GameModel>()
-            .FromMethod<GameModel>((_) => FindFirstObjectByType<GameModelProxy>().model)
+            .FromMethod(GetGameModel)
             .AsSingle()  
-            .NonLazy();
+            .Lazy();
     }
 }
