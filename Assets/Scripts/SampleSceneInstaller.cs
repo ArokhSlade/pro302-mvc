@@ -1,3 +1,4 @@
+using UnityEngine;
 using Zenject;
 
 public class SampleSceneInstaller : MonoInstaller
@@ -9,8 +10,8 @@ public class SampleSceneInstaller : MonoInstaller
         Container
             .Bind<GameModel>()  //wonach gefragt wird
             .To<GameModel>() //was geliefert wird
-            .FromNewComponentOnNewGameObject()
-            .UnderTransformGroup("ZenObjects")
+            .FromMethod(() => FindFirstObjectByType<GameModelProxy>().model)
+            //.UnderTransformGroup("ZenObjects")
             .AsSingle()  
             .NonLazy();
     }
