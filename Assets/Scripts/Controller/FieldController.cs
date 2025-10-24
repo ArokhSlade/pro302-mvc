@@ -1,8 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 public class FieldController : MonoBehaviour
 {
+    [Inject]
     GameModel model;
 
     int x;
