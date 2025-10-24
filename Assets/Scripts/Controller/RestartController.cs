@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 public class RestartController : MonoBehaviour
 {
-    GameModel model;
+    [Inject]
+    IResettable model;
 
     void Awake()
     {

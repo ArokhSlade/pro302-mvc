@@ -17,7 +17,12 @@ public class GameData
     }
 }
 
-public class GameModel
+public interface IResettable
+{
+    void Reset();
+}
+
+public class GameModel : IResettable
 {
     //-----------------------------
     // From View(s) to Model
