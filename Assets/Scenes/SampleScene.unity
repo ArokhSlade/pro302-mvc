@@ -2632,6 +2632,7 @@ GameObject:
   - component: {fileID: 1256829511}
   - component: {fileID: 1256829510}
   - component: {fileID: 1256829509}
+  - component: {fileID: 1256829513}
   m_Layer: 5
   m_Name: GameView
   m_TagString: Untagged
@@ -2724,6 +2725,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1256829513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1256829507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66f77389b15ee314a9183c5fb0aa63d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1321195521
 GameObject:
   m_ObjectHideFlags: 0
@@ -3674,7 +3687,7 @@ GameObject:
   - component: {fileID: 1912526252}
   - component: {fileID: 1912526254}
   m_Layer: 0
-  m_Name: SampleContext
+  m_Name: SceneContext
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

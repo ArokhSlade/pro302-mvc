@@ -12,7 +12,7 @@ public class GameInfoWidget : MonoBehaviour
 
     public void ShowCurrentPlayer(Symbol s)
     {
-        Debug.Log($"Your turn, player {s}");
+        label.text = $"Your turn, player {s}";
     }
 
     public void ShowGameOver(Symbol? winner)
