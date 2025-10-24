@@ -43,7 +43,7 @@ public class GameModel
     // From Controller(s) to Model
     //-----------------------------
     BoardModel board = new BoardModel();
-    Symbol currentPlayer = Symbol.X;
+    Symbol currentPlayer;
 
     public void Reset()
     {
