@@ -3,12 +3,19 @@ using UnityEngine.UI;
 using Zenject;
 
 public class FieldController : MonoBehaviour
-{
-    [Inject]
+{    
     GameModel model;
 
     int x;
     int y;
+
+    [Inject]
+    public void Setup(GameModel model)
+    {
+        this.model = model;
+        Debug.Log("Injected GameModel into FieldController.");
+    }
+
 
     void Start()
     {
