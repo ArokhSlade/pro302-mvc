@@ -1,4 +1,5 @@
 using System; //Action
+using Unity.VisualScripting;
 
 public class GameData
 {
@@ -22,7 +23,7 @@ public interface IResettable
     void Reset();
 }
 
-public class GameModel : IResettable
+public class GameModel : IResettable, IInitializable
 {
     //-----------------------------
     // From View(s) to Model
@@ -92,6 +93,9 @@ public class GameModel : IResettable
         }
     }
 
-
+    public void Initialize()
+    {
+        Reset();
+    }
 }
 

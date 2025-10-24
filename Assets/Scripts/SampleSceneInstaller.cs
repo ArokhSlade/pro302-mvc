@@ -9,6 +9,6 @@ public class SampleSceneInstaller : MonoInstaller
             .BindInterfacesAndSelfTo<GameModel>()
             .FromNew()
             .AsSingle()  
-            .Lazy();
+            .NonLazy();
     }
 }
