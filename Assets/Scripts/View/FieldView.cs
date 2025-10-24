@@ -45,9 +45,9 @@ public class FieldView : MonoBehaviour
         }
     }
 
-    public void SetGridPosition(int rowIdx, int colIdx)
+    public void SetGridPositionInternal((int rowIdx, int colIdx) pos)
     {
-        RowIndex = rowIdx;
-        ColIndex = colIdx;
+        RowIndex = pos.rowIdx;
+        ColIndex = pos.colIdx;
     }
 }

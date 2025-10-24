@@ -7,9 +7,9 @@ public class RowView : MonoBehaviour
         set
         {
             int index = 0;
-            foreach (var field in GetComponentsInChildren<FieldView>())
+            foreach (var field in GetComponentsInChildren<Field>())
             {
-                field.SetGridPosition(value, index);
+                field.SetGridPosition(index, value);
                 index++;
             }
         }

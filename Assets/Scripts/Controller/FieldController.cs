@@ -19,9 +19,9 @@ public class FieldController : MonoBehaviour
         var currentPlayer = model.Data.currentPlayer;
         model.Place(currentPlayer, x, y);
     }
-    public void SetGridPosition(int rowIdx, int colIdx)
+    public void SetGridPositionInternal((int rowIdx, int colIdx) pos)
     {
-        x = rowIdx;
-        y = colIdx;
+        x = pos.rowIdx;
+        y = pos.colIdx;
     }
 }
