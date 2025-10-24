@@ -3,12 +3,13 @@ using UnityEngine;
 public class GameView : MonoBehaviour
 {
     GameInfoWidget gameInfoWidget;
+    
     void Start()
     {
         var model = FindFirstObjectByType<GameModelProxy>().model;
-        model.dataChanged += Model_dataChanged;
 
         gameInfoWidget = GetComponentInChildren<GameInfoWidget>();
+        model.dataChanged += Model_dataChanged;
     }
 
     private void Model_dataChanged(GameData data)
