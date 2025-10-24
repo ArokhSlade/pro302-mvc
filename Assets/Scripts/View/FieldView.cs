@@ -44,4 +44,10 @@ public class FieldView : MonoBehaviour
             ClearSymbol();
         }
     }
+
+    public void SetGridPosition(int rowIdx, int colIdx)
+    {
+        RowIndex = rowIdx;
+        ColIndex = colIdx;
+    }
 }

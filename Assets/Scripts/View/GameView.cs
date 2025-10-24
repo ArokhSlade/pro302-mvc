@@ -4,11 +4,15 @@ public class GameView : MonoBehaviour
 {
     GameInfoWidget gameInfoWidget;
     
+    void Awake()
+    {
+        gameInfoWidget = GetComponentInChildren<GameInfoWidget>();
+    }
+
     void Start()
     {
         var model = FindFirstObjectByType<GameModelProxy>().model;
 
-        gameInfoWidget = GetComponentInChildren<GameInfoWidget>();
         model.dataChanged += Model_dataChanged;
     }
 
