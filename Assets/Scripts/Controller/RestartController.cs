@@ -7,8 +7,12 @@ public class RestartController : MonoBehaviour
 
     void Awake()
     {
-        model = FindFirstObjectByType<GameModelProxy>().model;
         GetComponent<Button>().onClick.AddListener(OnClick);
+    }
+
+    void Start()
+    {
+        model = FindFirstObjectByType<GameModelProxy>().model;
     }
 
     void OnClick()
