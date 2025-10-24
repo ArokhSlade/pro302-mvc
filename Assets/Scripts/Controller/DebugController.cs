@@ -7,7 +7,6 @@ public class DebugController : MonoBehaviour
 
     IEnumerator NextMove()
     {
-        yield return null;
         model.Place(Symbol.X, 1, 0);
         yield return null;
         model.Place(Symbol.O, 0, 1);
