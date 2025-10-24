@@ -8,7 +8,7 @@ public class FieldView : MonoBehaviour
 
     TextMeshProUGUI label;
 
-    private void Start()
+    private void Awake()
     {
         label = GetComponentInChildren<TextMeshProUGUI>();
     }
