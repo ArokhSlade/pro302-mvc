@@ -12,11 +12,6 @@ public class RestartController : MonoBehaviour
         GetComponent<Button>().onClick.AddListener(OnClick);
     }
 
-    void Start()
-    {
-        model = FindFirstObjectByType<GameModelProxy>().model;
-    }
-
     void OnClick()
     {
         model.Reset();

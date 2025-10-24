@@ -1,15 +1,13 @@
 using UnityEngine;
+using Zenject;
 
 public class DebugView : MonoBehaviour
 {
+    [Inject]
     GameModel model;
 
     GameData lastData;
 
-    private void Start()
-    {
-        model = FindFirstObjectByType<GameModelProxy>().model;
-    }
 
     string GetDebugString()
     {

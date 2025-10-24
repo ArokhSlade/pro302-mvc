@@ -5,15 +5,9 @@ public class SampleSceneInstaller : MonoInstaller
 {
     public override void InstallBindings()
     {
-        GameModel GetGameModel(InjectContext _)
-        {
-            Debug.Log("Zenject");
-            return FindFirstObjectByType<GameModelProxy>().model;
-        }
-
         Container
             .BindInterfacesAndSelfTo<GameModel>()
-            .FromMethod(GetGameModel)
+            .FromNew()
             .AsSingle()  
             .Lazy();
     }

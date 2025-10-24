@@ -1,19 +1,22 @@
 using UnityEngine;
+using Zenject;
 
 public class GameView : MonoBehaviour
 {
+    [Inject]
+    GameModel model;
+
     GameInfoWidget gameInfoWidget;
-    
-    void Awake()
-    {
-        gameInfoWidget = GetComponentInChildren<GameInfoWidget>();
-    }
 
     void Start()
     {
-        var model = FindFirstObjectByType<GameModelProxy>().model;
-
+        gameInfoWidget = GetComponentInChildren<GameInfoWidget>();
         model.dataChanged += Model_dataChanged;
+    }
+
+    void OnDestroy()
+    {
+        model.dataChanged -= Model_dataChanged;
     }
 
     private void Model_dataChanged(GameData data)

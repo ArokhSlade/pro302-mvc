@@ -4,7 +4,6 @@ public class SelfTest : MonoBehaviour
 {
     void Start()
     {
-        //var model = FindFirstObjectByType<GameModelProxy>().model;
         var model = new GameModel();
 
         model.Reset();

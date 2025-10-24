@@ -1,8 +1,10 @@
 using System.Collections;
 using UnityEngine;
+using Zenject;
 
 public class DebugController : MonoBehaviour
 {
+    [Inject]
     GameModel model;
 
     IEnumerator NextMove()
@@ -24,7 +26,6 @@ public class DebugController : MonoBehaviour
 
     void Start()
     {
-        model = FindFirstObjectByType<GameModelProxy>().model;
         currentMove = NextMove();
     }
 

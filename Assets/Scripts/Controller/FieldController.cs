@@ -3,7 +3,8 @@ using UnityEngine.UI;
 using Zenject;
 
 public class FieldController : MonoBehaviour
-{    
+{
+    [Inject]
     GameModel model;
 
     int x;
@@ -19,7 +20,6 @@ public class FieldController : MonoBehaviour
 
     void Start()
     {
-        model = FindFirstObjectByType<GameModelProxy>().model;
         GetComponent<Button>().onClick.AddListener(OnClick);
     }
 
